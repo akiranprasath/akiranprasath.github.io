@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kiran Prasath | Senior Software Engineer, Infrastructure Security</title>
+  <meta name="description" content="Senior Software Engineer, Infrastructure Security — cloud security, SOC engineering, security automation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+/* ---------- tokens: minimal / enterprise dark theme ---------- */
+:root {
+  --bg: #0b0d12;
+  --bg2: #11141c;
+  --text: #e8eaf0;
+  --muted: #9aa0b4;
+  --accent: #4f8cff;     /* steel blue */
+  --accent2: #6ee7b7;    /* muted teal-green, used sparingly */
+  --card: rgba(255, 255, 255, 0.035);
+  --border: rgba(255, 255, 255, 0.09);
+  --mx: 50vw;
+  --my: 50vh;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+.mono { font-family: "JetBrains Mono", monospace; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- pages ---------- */
+.page {
+  min-height: 100vh;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 90px 24px;
+  background:
+    radial-gradient(900px 500px at 85% 10%, rgba(79, 140, 255, 0.08), transparent 60%),
+    var(--bg);
+}
+.page:nth-of-type(even) { background:
+    radial-gradient(800px 500px at 10% 5%, rgba(110, 231, 183, 0.06), transparent 60%),
+    var(--bg2); }
+.wrap { max-width: 1080px; margin: 0 auto; width: 100%; }
+
+.eyebrow { font-family: "JetBrains Mono", monospace; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; font-size: 0.78rem; margin-bottom: 10px; }
+h2 { font-size: clamp(1.8rem, 4.5vw, 3rem); line-height: 1.15; margin-bottom: 10px; font-weight: 700; }
+.hero-name { font-size: clamp(2.2rem, 6.4vw, 4.2rem); }
+.grad { color: var(--accent); }
+h3 { font-size: 1.1rem; margin-bottom: 6px; font-weight: 600; }
+h4 { font-size: 0.95rem; margin-bottom: 12px; color: var(--accent); letter-spacing: 0.4px; font-weight: 600; }
+.sub { margin: 36px 0 16px; font-size: 1.4rem; }
+.roles { font-family: "JetBrains Mono", monospace; font-size: clamp(0.95rem, 2.2vw, 1.25rem); color: var(--muted); min-height: 2em; }
+.caret { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.lead { max-width: 720px; font-size: 1.1rem; color: var(--muted); margin: 14px 0 28px; }
+.lead b { color: var(--text); }
+.company { margin: 6px 0 28px; font-size: 1.1rem; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.pill { font-family: "JetBrains Mono", monospace; font-size: 0.76rem; padding: 4px 12px; border-radius: 6px; background: rgba(79, 140, 255, 0.12); border: 1px solid rgba(79, 140, 255, 0.35); color: var(--accent); }
+.pill.alt { background: rgba(255, 255, 255, 0.05); border-color: var(--border); color: var(--muted); }
+
+/* ---------- cards ---------- */
+.card, .cert {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.15s ease, box-shadow 0.2s;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.card::before, .cert::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(220px circle at var(--cx, 50%) var(--cy, 50%), rgba(79, 140, 255, 0.12), transparent 60%);
+  opacity: 0; transition: opacity 0.3s; pointer-events: none;
+}
+.card:hover::before, .cert:hover::before { opacity: 1; }
+.card:hover, .cert:hover { border-color: var(--accent); box-shadow: 0 10px 30px -12px rgba(79, 140, 255, 0.35); }
+.card p { color: var(--muted); font-size: 0.93rem; }
+.card p b { color: var(--text); }
+.card .scope { display: block; margin-top: 8px; font-size: 0.78rem; color: var(--muted); font-family: "JetBrains Mono", monospace; }
+.card .role-line { display: block; margin-top: 10px; font-size: 0.85rem; color: var(--accent2); }
+.ico { font-size: 1.5rem; margin-bottom: 8px; opacity: 0.85; }
+
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 34px; max-width: 900px; }
+.stats .card { padding: 14px 18px; border-radius: 10px; }
+.stats .card p { font-size: 0.8rem; line-height: 1.45; }
+.stats h3 { font-size: 1.5rem; margin-bottom: 2px; color: var(--accent); font-weight: 700; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; align-items: start; }
+.ticks { list-style: none; }
+.ticks li { padding-left: 24px; margin-bottom: 10px; position: relative; color: var(--muted); }
+.ticks li::before { content: "–"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span {
+  font-size: 0.83rem; padding: 6px 13px; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: var(--muted);
+}
+
+/* ---------- timeline ---------- */
+.timeline { position: relative; padding-left: 30px; display: grid; gap: 18px; }
+.timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
+.step { position: relative; }
+.node { position: absolute; left: -30px; top: 22px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+
+/* ---------- skills / certs ---------- */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 18px; }
+.certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.cert { text-align: center; padding: 20px 12px; }
+.cert span { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--accent); display: block; }
+.cert b { font-size: 1.5rem; display: block; color: var(--text); }
+.cert small { color: var(--muted); }
+
+/* ---------- education / pipeline ---------- */
+.edu .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.pipe-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.pipe { padding: 16px 18px; display: flex; align-items: center; gap: 12px; }
+.pipe .ico { margin-bottom: 0; font-size: 1.2rem; }
+.pipe b { font-size: 0.95rem; }
+.contact { margin-top: 44px; text-align: center; }
+.contact .links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block; padding: 12px 26px; border-radius: 8px;
+  border: 1px solid var(--accent); color: var(--accent);
+  font-weight: 600; letter-spacing: 0.2px;
+  transition: background 0.2s, color 0.2s;
+}
+.btn:hover { background: var(--accent); color: #0b0d12; }
+.btn.small { padding: 9px 20px; font-size: 0.9rem; }
+
+/* ---------- side dots ---------- */
+.dots { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); display: grid; gap: 14px; z-index: 50; }
+.dots a { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--muted); position: relative; transition: all 0.2s; display: block; }
+.dots a.active { background: var(--accent); border-color: var(--accent); transform: scale(1.3); }
+.dots a::after { content: attr(data-label); position: absolute; right: 20px; top: -4px; font-size: 0.7rem; font-family: "JetBrains Mono", monospace; opacity: 0; transform: translateX(6px); transition: all 0.2s; white-space: nowrap; color: var(--text); pointer-events: none; }
+.dots a:hover::after { opacity: 1; transform: none; }
+
+/* ---------- reveal on scroll ---------- */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- spotlight + trail ---------- */
+.spotlight { position: fixed; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(420px circle at var(--mx) var(--my), rgba(79, 140, 255, 0.05), transparent 60%); }
+.trail { position: fixed; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); pointer-events: none; z-index: 9998; opacity: 0.6; animation: fade 0.7s forwards; }
+@keyframes fade { to { opacity: 0; transform: scale(0.2); } }
+@media (hover: none) { .spotlight { display: none; } }
+
+@media (max-width: 700px) {
+  .dots { right: 8px; gap: 10px; }
+  .dots a::after { display: none; }
+  .page { padding: 70px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+  <div class="spotlight"></div>
+
+  <!-- side navigation dots -->
+  <nav class="dots" aria-label="Page navigation">
+    <a href="#p1" data-label="About"></a>
+    <a href="#p2" data-label="Pillars"></a>
+    <a href="#p3" data-label="Growth"></a>
+    <a href="#p4" data-label="Skills"></a>
+    <a href="#p5" data-label="Education"></a>
+  </nav>
+
+  <main>
+
+    <!-- ============ PAGE 1 : ABOUT ============ -->
+    <section id="p1" class="page">
+      <div class="wrap">
+        <p class="eyebrow reveal">01 / About me</p>
+        <h2 class="hero-name reveal">Hi, I'm <span class="grad">Kiran Prasath</span></h2>
+        <p class="roles reveal"><span id="typed"></span><span class="caret">|</span></p>
+
+        <p class="lead reveal">
+          Senior Software Engineer, Infrastructure Security. I run cloud
+          security and SOC engineering end to end &mdash; acting as the primary internal escalation
+          point for a vendor-supported SOC, owning cloud security posture across a multi-cloud
+          estate, and building the automation and AI tooling that keeps both running without
+          drowning the team in manual work.
+        </p>
+
+        <div class="stats">
+          <div class="card tilt reveal"><h3 data-count="100">0</h3><p>cloud accounts under continuous CSPM/TVM coverage across AWS, GCP, and Azure</p></div>
+          <div class="card tilt reveal"><h3 data-count="1000">0</h3><p>endpoints reconciled across EDR tooling (Jamf, JumpCloud, CrowdStrike)</p></div>
+          <div class="card tilt reveal"><h3 data-count="40">0</h3><p>stale IAM keys (unrotated 90+ days) identified and closed in a single audit pass</p></div>
+          <div class="card tilt reveal"><h3 data-count="300">0</h3><p>web ACLs secured under AWS WAF across 5 product lines</p></div>
+        </div>
+
+        <div class="split">
+          <div class="reveal">
+            <h4>What I do best</h4>
+            <ul class="ticks">
+              <li>Run cloud security end to end &mdash; TVM, CSPM, CNAPP, IAM, and perimeter/WAF</li>
+              <li>Primary internal escalation point for a vendor-supported SOC: L3 escalation, incident command, SIEM architecture</li>
+              <li>Build the automation and AI tooling that takes repeat manual work off analysts</li>
+              <li>Lead incident response on real, high-stakes compromises &mdash; supply chain, identity, cloud, application</li>
+            </ul>
+          </div>
+          <div class="reveal">
+            <h4>Tools &amp; platforms I work with</h4>
+            <div class="chips">
+              <span>AWS</span><span>Orca</span><span>CrowdStrike</span><span>Abnormal</span>
+              <span>Wazuh</span><span>Okta</span><span>GuardDuty</span><span>PagerDuty</span>
+              <span>Splunk</span><span>Jamf</span><span>JumpCloud</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE 2 : THREE PILLARS ============ -->
+    <section id="p2" class="page">
+      <div class="wrap">
+        <p class="eyebrow reveal">02 / What I own</p>
+        <h2 class="reveal">Three pillars</h2>
+        <p class="company reveal"><span class="pill">Senior Software Engineer, Infrastructure Security</span> <span class="pill alt">Apr 2026 &ndash; Present</span></p>
+
+        <div class="grid3">
+          <article class="card tilt reveal">
+            <div class="ico">☁️</div>
+            <h3>Cloud Security</h3>
+            <p>Led the <b>CNAPP migration to Orca</b>, consolidating CSPM, TVM, and CDR onto one platform after AWS-native tooling couldn't keep pace with a multi-cloud estate. Closed stale IAM keys and public storage exposure, implemented SCPs, and rebuilt a risky AWS break-glass setup into a monitored, access-controlled path.</p>
+            <span class="scope">Scope: 100+ accounts across AWS, GCP, Azure</span>
+          </article>
+          <article class="card tilt reveal">
+            <div class="ico">🧭</div>
+            <h3>SOC</h3>
+            <p>Primary internal escalation point for a vendor-supported SOC &mdash; L3 escalation, incident command, playbook review, and detection fine-tuning. Own SIEM architecture (Wazuh), fixed a recurring indexer capacity issue with a Lambda auto-scaler, and am building toward an L1 autonomous SOC agent.</p>
+            <span class="scope">Scope: 24/7 vendor-staffed SOC</span>
+          </article>
+          <article class="card tilt reveal">
+            <div class="ico">🛰️</div>
+            <h3>IT Security</h3>
+            <p>Took <b>CrowdStrike</b> from POC to enterprise rollout and automated EDR coverage reconciliation across Jamf, JumpCloud, and CrowdStrike &mdash; raising reconciled endpoint coverage from a 70&ndash;80% baseline to 100% across the full macOS/Windows fleet. Brought in <b>Abnormal</b> for AI-driven email security and built an Okta identity anomaly agent after a smishing-driven ATO incident.</p>
+            <span class="scope">Scope: 1,000+ managed endpoints</span>
+          </article>
+          <article class="card tilt reveal">
+            <div class="ico">🛡️</div>
+            <h3>Perimeter / WAF</h3>
+            <p>Ran AWS WAF across <b>5 product lines and 300+ web ACLs</b> &mdash; AWS Managed Rules, custom rule sets tailored to the environment, and AWS Shield for DDoS and bot protection.</p>
+            <span class="scope">Scope: 5 product lines, 300+ ACLs</span>
+          </article>
+          <article class="card tilt reveal">
+            <div class="ico">🤖</div>
+            <h3>AI Threat Hunter</h3>
+            <p>Built an AI-driven threat hunting bot &mdash; feed ingestion, environment context, automated triage &mdash; raising hunting coverage from a 30% baseline to 80% of monitored feeds. Also built a phishing triage bot, a SOC governance dashboard, and a Jira SLA follow-up bot.</p>
+            <span class="scope">Scope: threat-intel feed coverage, SOC team of 1 (plus vendor)</span>
+          </article>
+          <article class="card tilt reveal">
+            <div class="ico">🚨</div>
+            <h3>Incident Response</h3>
+            <p>Led response on a <b>Shai-Hulud-style supply chain compromise</b> &mdash; detected it, led containment, and ran root-cause forensics. Led end-to-end response (detection through incident command and forensics) on a <b>GraphQL SQLi-to-RCE</b> incident. Also responded to a production IAM key compromise flagged by GuardDuty and an Okta account takeover via smishing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE 3 : GROWTH TIMELINE ============ -->
+    <section id="p3" class="page">
+      <div class="wrap">
+        <p class="eyebrow reveal">03 / Growth over time</p>
+        <h2 class="reveal">Responsibility, not just titles</h2>
+        <p class="company reveal"><span class="pill alt">Dec 2022 &ndash; Present</span></p>
+
+        <div class="timeline">
+          <div class="step reveal"><span class="node"></span><div class="card"><h3>Cloud Production Engineer <span class="mono" style="font-size:.7rem;color:var(--muted);">Dec 2022 &ndash; Sep 2023</span></h3><p>Managed hosting infrastructure reliability and cloud workload operations &mdash; the ground-floor context that later shaped how I think about cloud risk.</p></div></div>
+          <div class="step reveal"><span class="node"></span><div class="card"><h3>Software Engineer, Infrastructure Security <span class="mono" style="font-size:.7rem;color:var(--muted);">Sep 2023 &ndash; Apr 2026</span></h3><p>Moved into security as L2 SOC support, then built CSPM and TVM from scratch, implemented SCPs, rolled out EDR on physical endpoints, stood up dark-web ASM monitoring, and rebuilt AWS break-glass access.</p></div></div>
+          <div class="step reveal"><span class="node"></span><div class="card"><h3>Senior Software Engineer, Infrastructure Security <span class="mono" style="font-size:.7rem;color:var(--muted);">Apr 2026 &ndash; Present</span></h3><p>Scope expanded to L3 escalation and incident command, migrating the cloud security stack onto Orca (CNAPP), building a CDR framework, standing up the WAF program, and bringing in Abnormal for email security.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE 4 : SKILLS + TOOLS BUILT ============ -->
+    <section id="p4" class="page">
+      <div class="wrap">
+        <p class="eyebrow reveal">04 / Skills &amp; what I've built</p>
+        <h2 class="reveal">What I bring to the table</h2>
+
+        <div class="skills">
+          <div class="skill-group reveal"><h4>Cloud Security</h4>
+            <div class="chips"><span>CSPM</span><span>TVM</span><span>SCP</span><span>IAM</span><span>CNAPP Migration</span><span>Runtime Security</span><span>Container Security</span></div></div>
+          <div class="skill-group reveal"><h4>SOC Engineering</h4>
+            <div class="chips"><span>SIEM Architecture</span><span>Detection Engineering</span><span>Incident Command</span><span>Playbooks</span><span>SOC Governance</span></div></div>
+          <div class="skill-group reveal"><h4>IT Security</h4>
+            <div class="chips"><span>EDR</span><span>CrowdStrike</span><span>Email Security</span><span>Abnormal</span><span>Okta / IDP Security</span></div></div>
+          <div class="skill-group reveal"><h4>Perimeter &amp; Network</h4>
+            <div class="chips"><span>AWS WAF</span><span>AWS Shield</span><span>Managed Rule Sets</span><span>Custom Rule Sets</span></div></div>
+          <div class="skill-group reveal"><h4>Automation &amp; AI</h4>
+            <div class="chips"><span>Python</span><span>Bash</span><span>AI Agent Tooling</span><span>Lambda</span><span>CloudWatch</span></div></div>
+          <div class="skill-group reveal"><h4>Ways of working</h4>
+            <div class="chips"><span>Incident Command</span><span>Vendor Governance</span><span>Leadership Reporting</span><span>Cross-team Collaboration</span></div></div>
+        </div>
+
+        <h3 class="sub reveal">Tools I've built</h3>
+        <div class="certs">
+          <div class="cert tilt reveal"><span>Coverage</span><b>70&rarr;100%</b><small>EDR Reconciliation Platform</small></div>
+          <div class="cert tilt reveal"><span>Coverage</span><b>30&rarr;80%</b><small>AI Threat Hunter</small></div>
+          <div class="cert tilt reveal"><span>Visibility</span><b>SOC</b><small>Governance Dashboard</small></div>
+          <div class="cert tilt reveal"><span>SLA</span><b>Bot</b><small>Jira Follow-up Bot</small></div>
+          <div class="cert tilt reveal"><span>Identity</span><b>ATO</b><small>Okta Anomaly Agent</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE 5 : EDUCATION + CONTACT ============ -->
+    <section id="p5" class="page">
+      <div class="wrap">
+        <p class="eyebrow reveal">05 / Education &amp; contact</p>
+        <h2 class="reveal">Where it started, and where to find me</h2>
+
+        <div class="split">
+          <div class="card tilt edu reveal">
+            <div class="ico">🎓</div>
+            <h3>B.Tech, Information Security &amp; Digital Forensics</h3>
+            <p>Dr. M.G.R. Educational and Research Institute, Chennai</p>
+            <div class="row"><span class="pill">2018 &ndash; 2022</span><span class="pill alt">CGPA 8/10</span></div>
+          </div>
+
+          <div class="pipeline reveal">
+            <h4>In the pipeline</h4>
+            <div class="pipe-grid">
+              <div class="pipe card tilt"><span class="ico">🤖</span><b>L1 Autonomous SOC Agent</b></div>
+              <div class="pipe card tilt"><span class="ico">🕸️</span><b>Protection against agentic offensive frameworks</b></div>
+              <div class="pipe card tilt"><span class="ico">🧯</span><b>WAF Threat Hunter</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact reveal">
+          <h3>Let's talk security</h3>
+          <div class="links">
+            <a class="btn small" href="https://www.linkedin.com/in/kiran-prasath-301858205/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn small" href="mailto:kiranprasath.a@gmail.com">Email</a>
+            <a class="btn small" href="https://github.com/akiranprasath" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+(() => {
+  const body = document.body;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* ---------- spotlight + trail follow the mouse ---------- */
+  if (finePointer && !reduce) {
+    let lastTrail = 0;
+    window.addEventListener("mousemove", (e) => {
+      body.style.setProperty("--mx", e.clientX + "px");
+      body.style.setProperty("--my", e.clientY + "px");
+      const now = performance.now();
+      if (now - lastTrail > 45) {
+        lastTrail = now;
+        const t = document.createElement("div");
+        t.className = "trail";
+        t.style.left = e.clientX + "px"; t.style.top = e.clientY + "px";
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 700);
+      }
+    });
+  }
+
+  /* ---------- 3D tilt + glow that follows the mouse on cards ---------- */
+  document.querySelectorAll(".tilt").forEach((el) => {
+    el.addEventListener("mousemove", (e) => {
+      const r = el.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      el.style.setProperty("--cx", x + "px");
+      el.style.setProperty("--cy", y + "px");
+      if (reduce) return;
+      const rotY = ((x / r.width) - 0.5) * 8;
+      const rotX = -((y / r.height) - 0.5) * 8;
+      el.style.transform = `perspective(700px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-2px)`;
+    });
+    el.addEventListener("mouseleave", () => { el.style.transform = ""; });
+  });
+
+  /* ---------- reveal on scroll + number counters ---------- */
+  const countUp = (el) => {
+    const target = +el.dataset.count;
+    let n = 0;
+    const tick = () => {
+      n += Math.max(1, Math.ceil(target / 30));
+      if (n >= target) { el.textContent = target + "+"; return; }
+      el.textContent = n;
+      requestAnimationFrame(tick);
+    };
+    tick();
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      const siblings = [...el.parentElement.children].filter((c) => c.classList.contains("reveal"));
+      el.style.transitionDelay = Math.min(siblings.indexOf(el), 8) * 70 + "ms";
+      el.classList.add("in");
+      if (el.dataset.count) countUp(el);
+      el.querySelectorAll("[data-count]").forEach(countUp);
+      io.unobserve(el);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  /* ---------- active page: nav dots ---------- */
+  const pages = [...document.querySelectorAll(".page")];
+  const dots = [...document.querySelectorAll(".dots a")];
+  const pageObs = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const i = pages.indexOf(en.target);
+      dots.forEach((d, j) => d.classList.toggle("active", i === j));
+    });
+  }, { threshold: 0.55 });
+  pages.forEach((p) => pageObs.observe(p));
+
+  /* ---------- keyboard navigation ---------- */
+  window.addEventListener("keydown", (e) => {
+    const cur = dots.findIndex((d) => d.classList.contains("active"));
+    if (["ArrowDown", "PageDown"].includes(e.key) && cur < pages.length - 1) {
+      e.preventDefault(); pages[cur + 1].scrollIntoView({ behavior: "smooth" });
+    }
+    if (["ArrowUp", "PageUp"].includes(e.key) && cur > 0) {
+      e.preventDefault(); pages[cur - 1].scrollIntoView({ behavior: "smooth" });
+    }
+  });
+
+  /* ---------- typing effect ---------- */
+  const roles = [
+    "Senior Software Engineer, Infrastructure Security",
+    "Cloud Security Engineer",
+    "SOC Escalation & Incident Command",
+    "Builder of Security Automation",
+  ];
+  const typed = document.getElementById("typed");
+  if (reduce) {
+    typed.textContent = roles[0];
+  } else {
+    let r = 0, c = 0, del = false;
+    (function type() {
+      const word = roles[r];
+      typed.textContent = word.slice(0, c);
+      if (!del && c === word.length) { del = true; return setTimeout(type, 1400); }
+      if (del && c === 0) { del = false; r = (r + 1) % roles.length; }
+      c += del ? -1 : 1;
+      setTimeout(type, del ? 30 : 60);
+    })();
+  }
+})();
+</script>
+</body>
+</html>
